@@ -709,3 +709,78 @@
     status.textContent = words.length ? (es ? shown + ' de ' + rows.length + ' temas' : shown + ' of ' + rows.length + ' issues') : '';
   });
 })();
+
+
+// Quiz score and Try again (Nov 30, 2026). Page-only: nothing is saved or sent.
+// The line appears after every question on the page is answered. Try again clears this visit only.
+(function () {
+  var sets = document.querySelectorAll('.quiz-set');
+  if (!sets.length) return;
+  var es = (document.documentElement.lang || '').indexOf('es') === 0;
+  function items(set) {
+    return Array.prototype.slice.call(set.querySelectorAll('[data-qm], [data-qx]'));
+  }
+  function tally(set) {
+    var wrap = set.querySelector('[data-qm-score]');
+    if (!wrap) return;
+    var all = items(set);
+    if (!all.length) { wrap.hidden = true; return; }
+    var done = 0, good = 0;
+    all.forEach(function (el) {
+      if (el.classList.contains('qm-done') || el.hasAttribute('data-fq')) {
+        done++;
+        if (el.getAttribute('data-fq') === '1') good++;
+      }
+    });
+    if (done < all.length) { wrap.hidden = true; return; }
+    var line = wrap.querySelector('.qm-score');
+    if (line) line.textContent = es ? ('Usted acertó ' + good + ' de ' + all.length + '.') : ('You got ' + good + ' of ' + all.length + '.');
+    wrap.hidden = false;
+  }
+  Array.prototype.forEach.call(sets, function (set) {
+    var listInits = [];
+    Array.prototype.forEach.call(set.querySelectorAll('[data-qx-list]'), function (list) {
+      listInits.push({ list: list, nodes: Array.prototype.slice.call(list.children) });
+    });
+    function reset() {
+      items(set).forEach(function (box) {
+        box.classList.remove('qm-done');
+        box.removeAttribute('data-fq');
+        Array.prototype.forEach.call(box.querySelectorAll('.qm-opt'), function (l) {
+          l.classList.remove('qm-picked', 'qm-right', 'qm-wrong');
+          var inp = l.querySelector('input');
+          if (inp) inp.checked = false;
+        });
+        Array.prototype.forEach.call(box.querySelectorAll('.qx-step, .qx-row'), function (el) {
+          el.classList.remove('qx-right', 'qx-wrong');
+        });
+        Array.prototype.forEach.call(box.querySelectorAll('.qx-sel'), function (s) { s.value = ''; });
+        var fb = box.querySelector('[data-qm-fb]');
+        if (fb) fb.textContent = '';
+        var ans = box.querySelector('details.qm-ans');
+        if (ans) ans.open = false;
+      });
+      listInits.forEach(function (rec) {
+        rec.nodes.forEach(function (li) { rec.list.appendChild(li); });
+        Array.prototype.forEach.call(rec.list.children, function (li, i, all) {
+          li.classList.remove('qx-right', 'qx-wrong');
+          var b = li.querySelectorAll('.qx-mv');
+          if (b.length >= 2) { b[0].disabled = i === 0; b[1].disabled = i === all.length - 1; }
+        });
+      });
+      var wrap = set.querySelector('[data-qm-score]');
+      if (wrap) { wrap.hidden = true; var line = wrap.querySelector('.qm-score'); if (line) line.textContent = ''; }
+      var first = set.querySelector('[data-qm] input, [data-qx] .qx-mv, [data-qx] .qx-sel');
+      if (first && first.focus) first.focus();
+    }
+    set.addEventListener('change', function () { tally(set); });
+    set.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('[data-qx-check]')) {
+        setTimeout(function () { tally(set); }, 0);
+      }
+    });
+    var btn = set.querySelector('.qm-retry');
+    if (btn) btn.addEventListener('click', function () { reset(); });
+    tally(set);
+  });
+})();
