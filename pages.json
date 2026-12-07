@@ -579,7 +579,7 @@
   "lang": "en",
   "path": "take-part/",
   "title": "Take part",
-  "updated": "2026-10-29"
+  "updated": "2026-12-07"
  },
  {
   "lang": "en",
@@ -1281,7 +1281,7 @@
   "lang": "es",
   "path": "es/take-part/",
   "title": "Participe",
-  "updated": "2026-10-29",
+  "updated": "2026-12-07",
   "review": "pending"
  },
  {
@@ -1756,15 +1756,28 @@
  },
  {
   "lang": "en",
+  "path": "agenda-watch/2026-12-09/",
+  "title": "Council meeting 2026-12-09",
+  "updated": "2026-12-07"
+ },
+ {
+  "lang": "es",
+  "path": "es/agenda-watch/2026-12-09/",
+  "title": "Reunión del Concejo 2026-12-09",
+  "updated": "2026-12-07",
+  "review": "pending"
+ },
+ {
+  "lang": "en",
   "path": "agenda-watch/2026-11-18/",
   "title": "Council meeting 2026-11-18",
-  "updated": "2026-11-18"
+  "updated": "2026-12-07"
  },
  {
   "lang": "es",
   "path": "es/agenda-watch/2026-11-18/",
   "title": "Reunión del Concejo 2026-11-18",
-  "updated": "2026-11-18",
+  "updated": "2026-12-07",
   "review": "pending"
  },
  {
@@ -1784,12 +1797,12 @@
   "lang": "en",
   "path": "search/",
   "title": "Search this site",
-  "updated": "2026-12-01"
+  "updated": "2026-12-07"
  },
  {
   "lang": "es",
   "path": "es/search/",
   "title": "Buscar en este sitio",
-  "updated": "2026-12-01"
+  "updated": "2026-12-07"
  }
 ]
