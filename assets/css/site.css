@@ -1,7 +1,7 @@
 /* Williams Civic Hub v3 design system: "Valley Modern" (theme B, adopted Oct 19, 2026).
  * Mobile-first. Local WOFF2 fonts only (Outfit display + Figtree body, Latin + Latin-1 subsets, about 39 KB,
  * font-display: swap; no third-party requests). Warm cream, olive, golden-field and valley-sky tints.
- * Every text/background pair meets WCAG 2.1 AA. Dark mode via prefers-color-scheme.
+ * Every text/background pair meets WCAG 2.1 AA.
  * Claim labels always use text + color, never color alone. The SVG landscape is on the home hero only;
  * inner pages get a small motif strip in their .page-head band.
  * Sections: 1 tokens · 2 component base (v2) · 3 shared polish (from themes/base.css)
@@ -34,29 +34,6 @@
   --hero-art: url("../img/valley-hero.svg");
   --motif: url("../img/valley-motif.svg");
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141912; --surface: #1c2219; --surface-2: #232b20; --surface-3: #2e3829;
-    --ink: #eef0e6; --muted: #bcc3b4; --line: #333d2e; --line-strong: #8d9784;
-    --brand: #c4d88f; --brand-2: #d8e8ae; --brand-soft: #27311d; --on-brand: #161c10;
-    --link: #9fcbef; --link-visited: #d3b5f2;
-    --warm: #f2bb73; --warm-2: #e3a940; --warm-soft: #33291a;
-    --sky: #1c2a35; --sky-ink: #a9d0ef; --gold: #332a17; --gold-ink: #f2cf83; --olive: #263020; --olive-ink: #c4d88f; --clay: #35231b; --clay-ink: #f2ae8c;
-    --strip-bg: #2c2516; --strip-ink: #f3e6c6;
-    --focus: #ffbf47; --focus-ring: #ffffff;
-    --v-bg: #15361f; --v-fg: #a3e3b6; --u-bg: #3b2b0d; --u-fg: #f6cd80;
-    --c-bg: #172b45; --c-fg: #acc9f4; --s-bg: #2b2f33; --s-fg: #e0ddd8;
-    --danger: #ff9b9b; --danger-soft: #3a1c1c;
-    --l1-bg: #1b2833; --l1-bd: #a9d0ef; --l2-bg: #222c1b; --l2-bd: #c4d88f; --l3-bg: #30271a; --l3-bd: #f2cf83;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -6px rgba(0, 0, 0, .45);
-    --shadow-lg: 0 2px 4px rgba(0, 0, 0, .3), 0 18px 40px -10px rgba(0, 0, 0, .55);
-    --hero-sky: linear-gradient(180deg, #17222c 0%, #1b2420 50%, #262315 100%);
-    --head-sky: linear-gradient(170deg, #18232b 0%, #1b2219 55%, #241f14 100%);
-    --hero-art: url("../img/valley-hero-dark.svg");
-    --motif: url("../img/valley-motif-dark.svg");
-    color-scheme: dark;
-  }
 }
 /* spacing + type scales (from themes/base.css) */
 :root {
@@ -249,7 +226,6 @@ section.home-sec + section.home-sec { margin-top: 2.5rem; }
 .layer-1 > .layer-name { color: var(--l1-bd); }
 .layer-2 > .layer-name { color: var(--l2-bd); }
 .layer-3 > .layer-name { color: var(--l3-bd); }
-@media (prefers-color-scheme: dark) { .layer-icon { color: #121619; } }
 .layers-rule { display: flex; align-items: center; gap: .4rem; font-size: .9rem; font-weight: 650; color: var(--muted); margin: .7rem 0 0; }
 .layers-rule svg { flex: 0 0 auto; color: var(--brand); }
 .layers-home { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1rem; }
@@ -265,7 +241,6 @@ section.home-sec + section.home-sec { margin-top: 2.5rem; }
 .site-footer a, .site-footer a:visited { color: #ffffff; }
 .footer-brand { display: flex; align-items: center; gap: .5rem; font-weight: 800; font-size: 1rem; }
 .footer-brand .logo { width: 1.75rem; height: 1.75rem; --brand: #e6ecef; --on-brand: #15232b; }
-@media (prefers-color-scheme: dark) { .site-footer { background: #0b0f12; border-top: 1px solid var(--line); } }
 
 /* ---------- tables ---------- */
 .table-wrap { overflow-x: auto; margin: 1.25rem 0; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
@@ -549,7 +524,6 @@ h1, h2, h3 { font-weight: 650; letter-spacing: -.015em; }
 .page-home .layer-desc { font-size: .9rem; }
 .page-home .layers-rule { color: var(--ink); background: var(--gold); border-radius: 999px; padding: .4rem .8rem; width: fit-content; }
 .page-home .layers-rule svg { color: var(--gold-ink); }
-@media (prefers-color-scheme: dark) { .page-home .layer-icon { color: #141912; } }
 
 /* course: rounded cards with tinted icon tiles */
 .path { gap: var(--sp-4); }
@@ -581,7 +555,6 @@ h1, h2, h3 { font-weight: 650; letter-spacing: -.015em; }
 .site-footer { background: #26321c; color: #eef0e6; border-radius: 28px 28px 0 0; padding: var(--sp-6) 0 var(--sp-6); }
 .footer-brand { font-weight: 700; font-size: 1.1rem; }
 .footer-brand .logo { --brand: #c4d88f; --on-brand: #26321c; }
-@media (prefers-color-scheme: dark) { .site-footer { background: #0d110b; } }
 @media (min-width: 40rem) { .page-home .hero { padding: var(--sp-7) var(--sp-6) 10rem; } .page-home .hero::after { height: 13rem; } }
 @media (min-width: 64rem) {
   .page-home .hero { grid-template-columns: 1.15fr 1fr; gap: var(--sp-7); padding: var(--sp-8) var(--sp-7) 11rem; margin-top: var(--sp-6); }
@@ -645,7 +618,6 @@ caption { font-weight: 650; }
 .layers .layer-icon { width: 2.1rem; height: 2.1rem; border-radius: 12px; }
 .layers-rule { color: var(--ink); background: var(--gold); border-radius: 999px; padding: .4rem .8rem; width: fit-content; max-width: 100%; }
 .layers-rule svg { color: var(--gold-ink); }
-@media (prefers-color-scheme: dark) { .layer-icon { color: #141912; } }
 
 /* claim chips */
 .chip-legend { gap: var(--sp-3); }
@@ -1287,7 +1259,6 @@ details.kyr-sec > ul { margin: .25rem 0 .5rem; padding: 0 .75rem 0 1.9rem; }
   .pt-wide { grid-column: span 2; }
   .kyr-list { max-width: 52rem; }
 }
-@media (prefers-color-scheme: dark) { .pt-hero { background: var(--surface-2); } }
 
 /* ========== 7. Williams Arch photo in the home hero (Oct 29, 2026; tools/portal.js archFigure) ========== */
 /* Phone: full-bleed band at the top of the hero, caption laid over the bottom of the photo. Desktop: framed photo right of the headline. */
@@ -1630,9 +1601,6 @@ details.kyr-sec > ul { margin: .25rem 0 .5rem; padding: 0 .75rem 0 1.9rem; }
  * Colors: dry grass and rice green, both >= 4.5:1 on the page backgrounds in light and dark mode. */
 body[class*="page-city-records-numbers"] {
   --econ-grass: #7a5a10; --econ-rice: #3d6a2a; --econ-furrow: #7a5a10;
-}
-@media (prefers-color-scheme: dark) {
-  body[class*="page-city-records-numbers"] { --econ-grass: #e0c77a; --econ-rice: #a9d58a; --econ-furrow: #e0c77a; }
 }
 /* 1) a thin, faded strip of the existing valley art under the section title (replaces the header's corner strip on these pages) */
 body[class*="page-city-records-numbers"] .page-head { padding-bottom: var(--sp-5); }
