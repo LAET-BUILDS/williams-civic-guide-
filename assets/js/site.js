@@ -711,6 +711,61 @@
 })();
 
 
+// Results archive filters (Dec 12, 2026). Without JavaScript the whole list shows and the filter form stays hidden.
+// The filter state is kept in the address after "#" (for example #topic=water&member=parsons&how=no) so a view can be shared;
+// nothing is saved or sent. The language link carries the same "#" so the view survives the language switch.
+(function () {
+  var form = document.querySelector('[data-ar-filter]');
+  var table = document.querySelector('[data-ar-table]');
+  if (!form || !table) return;
+  var status = document.getElementById('ar-status');
+  var rows = Array.prototype.slice.call(table.querySelectorAll('tr[data-ar-row]'));
+  var groups = Array.prototype.slice.call(table.tBodies);
+  var sel = { topic: form.elements.topic, type: form.elements.type, outcome: form.elements.outcome, member: form.elements.member, how: form.elements.how, sort: form.elements.sort };
+  var langLink = document.querySelector('a.lang-switch'), langBase = langLink ? langLink.getAttribute('href').split('#')[0] : '';
+  var total = parseInt(form.getAttribute('data-total'), 10) || rows.length, fmt = form.getAttribute('data-count') || '{n} / {t}';
+  function has(attr, v) { return (' ' + attr + ' ').indexOf(' ' + v + ' ') !== -1; }
+  function apply(fromHash) {
+    sel.how.disabled = !sel.member.value;
+    if (!sel.member.value) sel.how.value = '';
+    var shown = 0;
+    rows.forEach(function (r) {
+      var ok = (!sel.topic.value || has(r.getAttribute('data-topic'), sel.topic.value))
+        && (!sel.type.value || r.getAttribute('data-type') === sel.type.value)
+        && (!sel.outcome.value || r.getAttribute('data-outcome') === sel.outcome.value);
+      if (ok && sel.member.value) {
+        var m = (r.getAttribute('data-votes') || '').split(' ').filter(function (p) { return p.indexOf(sel.member.value + '=') === 0; })[0];
+        ok = !!m && (!sel.how.value || m.split('=')[1] === sel.how.value);
+      }
+      r.hidden = !ok; if (ok) shown++;
+    });
+    groups.forEach(function (g) { g.hidden = !g.querySelector('tr[data-ar-row]:not([hidden])'); });
+    var order = groups.slice().sort(function (a, b) { var x = a.getAttribute('data-date'), y = b.getAttribute('data-date'); return sel.sort.value === 'oldest' ? (x < y ? -1 : 1) : (x < y ? 1 : -1); });
+    order.forEach(function (g) { table.appendChild(g); });
+    status.textContent = fmt.replace('{n}', shown).replace('{t}', total);
+    if (fromHash) return;
+    var parts = [];
+    ['topic', 'type', 'outcome', 'member', 'how'].forEach(function (k) { if (sel[k].value) parts.push(k + '=' + encodeURIComponent(sel[k].value)); });
+    if (sel.sort.value !== 'newest') parts.push('sort=' + sel.sort.value);
+    var h = parts.length ? '#' + parts.join('&') : '';
+    if (window.history && history.replaceState) history.replaceState(null, '', location.pathname + location.search + h);
+    if (langLink) langLink.setAttribute('href', langBase + h);
+  }
+  function setIf(el, v) { for (var i = 0; i < el.options.length; i++) if (el.options[i].value === v) { el.value = v; return; } }
+  (location.hash || '').replace(/^#/, '').split('&').forEach(function (p) {
+    var kv = p.split('='); if (kv.length === 2 && sel[kv[0]]) setIf(sel[kv[0]], decodeURIComponent(kv[1]));
+  });
+  form.hidden = false;
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  Object.keys(sel).forEach(function (k) { sel[k].addEventListener('change', function () { apply(false); }); });
+  form.querySelector('[data-ar-clear]').addEventListener('click', function () {
+    Object.keys(sel).forEach(function (k) { sel[k].value = k === 'sort' ? 'newest' : ''; });
+    apply(false); sel.topic.focus();
+  });
+  apply(true);
+  if (langLink && location.hash) langLink.setAttribute('href', langBase + location.hash);
+})();
+
 // Quiz score and Try again (Nov 30, 2026). Page-only: nothing is saved or sent.
 // The line appears after every question on the page is answered. Try again clears this visit only.
 (function () {
