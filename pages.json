@@ -3,7 +3,7 @@
   "lang": "en",
   "path": "agenda-watch/",
   "title": "This week at City Hall: Agenda Watch",
-  "updated": "2026-10-29"
+  "updated": "2026-12-12"
  },
  {
   "lang": "en",
@@ -609,7 +609,7 @@
   "lang": "es",
   "path": "es/agenda-watch/",
   "title": "Esta semana en el Ayuntamiento: Vigilancia de agendas",
-  "updated": "2026-10-29",
+  "updated": "2026-12-12",
   "review": "pending"
  },
  {
@@ -1795,14 +1795,27 @@
  },
  {
   "lang": "en",
+  "path": "agenda-watch/results/",
+  "title": "Results archive",
+  "updated": "2026-12-11"
+ },
+ {
+  "lang": "es",
+  "path": "es/agenda-watch/results/",
+  "title": "Archivo de resultados",
+  "updated": "2026-12-11",
+  "review": "pending"
+ },
+ {
+  "lang": "en",
   "path": "search/",
   "title": "Search this site",
-  "updated": "2026-12-11"
+  "updated": "2026-12-12"
  },
  {
   "lang": "es",
   "path": "es/search/",
   "title": "Buscar en este sitio",
-  "updated": "2026-12-11"
+  "updated": "2026-12-12"
  }
 ]
